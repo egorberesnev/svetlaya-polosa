@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Светлая полоса – лёгкие походы в горы</title>
+<meta name="description" content="Учебный проект Егора Береснева: лендинг компании, которая водит в лёгкие походы.">
+<link rel="icon" href="img/bag.png">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+@font-face{font-family:"Epilepsy Sans";src:url(epilepsy-regular.woff2);font-display:swap}
+@font-face{font-family:"Epilepsy Sans";font-weight:700;src:url(epilepsy-bold.woff2);font-display:swap}
+:root{color-scheme:light;--bg:#f9f5ea;--ink:#170d14;--plum:#331129;--red:#ef473a;--line:2px solid #000}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth;scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 18px/1.35 "Epilepsy Sans",Verdana,sans-serif;overflow-x:clip}
+img{display:block;max-width:100%}
+h1,h2,h3,p{margin:0}h1,h2,h3,b,.btn{font-weight:700}
+h1{font-size:clamp(33px,3.5vw,48px);line-height:1.1;color:var(--plum)}
+h2{font-size:clamp(26px,2.5vw,35px);line-height:1.15;margin-bottom:clamp(24px,3.4vw,48px)}
+h3{font-size:22px;line-height:1.2}
+.w{max-width:1264px;margin:0 auto;padding:0 24px}
+section.w{margin-top:clamp(64px,8vw,112px)}
+.box{background:#fff;border:var(--line);box-shadow:5px 5px 0 var(--plum)}
+.pic{border:var(--line);object-fit:cover;width:100%}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:8px 22px;border:var(--line);background:var(--red);color:#fff;font:inherit;font-weight:700;text-decoration:none;cursor:pointer;box-shadow:3px 3px 0 #000;transition:transform .08s,box-shadow .08s;text-align:center}
+.btn:hover{transform:translate(1px,1px);box-shadow:2px 2px 0 #000}.btn:active{transform:translate(3px,3px);box-shadow:0 0 0 #000}
+.btn.white{background:#fff;color:var(--ink)}
+:focus-visible{outline:3px solid #1c7fc4;outline-offset:3px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{display:flex;align-items:center;gap:40px;padding-top:30px;padding-bottom:30px;position:relative}
+.top nav{display:flex;gap:26px;flex:1}.top nav a{color:inherit;text-decoration:none;font-weight:700;font-size:18px;padding:10px 0}
+.top nav a:hover{color:var(--red)}
+.logo img{width:118px}.acts{display:flex;gap:14px}#menu{display:none}
+@media(max-width:820px){
+ .top{gap:12px;justify-content:space-between;padding-top:18px;padding-bottom:18px}
+ #menu{display:inline-flex}.acts .white{display:none}
+ .top nav{display:none;position:absolute;z-index:5;left:24px;right:24px;top:80px;flex-direction:column;gap:0;background:#fff;border:var(--line);box-shadow:6px 6px 0 var(--plum);padding:8px 20px}
+ .top nav.on{display:flex}}
+</style>
+<header class="w top">
+  <a class="logo" href="#top"><img src="img/logo.png" alt="Светлая полоса" width="118"></a>
+  <nav id="nav"><a href="#routes">Маршруты</a><a href="#soon">Пейзажи</a><a href="#loved">Приключения</a></nav>
+  <div class="acts"><a class="btn white" href="#about">О нас</a><button class="btn" id="login">Войти</button>
+  <button class="btn white" id="menu" aria-expanded="false" aria-controls="nav">Меню</button></div>
+</header>
+
+<main id="top">
+<style>
+.hero{background:#fff;border:var(--line);box-shadow:9px 9px 0 var(--plum);padding:28px;margin-top:clamp(16px,5vw,64px)}
+.scene{position:relative;border:var(--line);background:url(img/hero.jpg) 50% 42%/cover;height:600px;padding:42px}
+.hi{background:#fff;border:var(--line);box-shadow:9px 9px 0 #000;width:min(560px,100%);padding:36px 34px 28px}
+.hi h2,.hi .sub{font-size:23px;line-height:1.2;font-weight:700;color:var(--plum);margin:28px 0 24px}
+.hi div{display:flex;gap:20px;align-items:flex-end;justify-content:space-between}.hi div p{max-width:400px}.hi img{width:48px;flex:none}
+.go{position:absolute;right:56px;bottom:46px;font-size:24px;min-height:70px;padding:12px 26px;box-shadow:7px 7px 0 #000}
+@media(max-width:820px){.hero{padding:12px;box-shadow:6px 6px 0 var(--plum)}
+ .scene{height:auto;padding:0;background:none;border:0;display:grid}
+ .scene::before{content:"";height:58vw;max-height:380px;border:var(--line);background:url(img/hero.jpg) 60% 42%/cover}
+ .hi{margin:-34px auto 0;width:calc(100% - 20px);padding:24px 20px;box-shadow:6px 6px 0 #000;z-index:1}
+ .hi .sub{font-size:20px;margin:16px 0}.go{position:static;margin:24px 10px 10px;font-size:20px;min-height:60px;box-shadow:5px 5px 0 #000}}
+</style>
+<div class="w"><div class="hero"><div class="scene">
+  <div class="hi"><h1>Добро пожаловать в&nbsp;светлую полосу!</h1>
+    <p class="sub">Лёгкие походы для тех, кто&nbsp;ищет покой и&nbsp;приключения</p>
+    <div><p>Мы организуем комфортные походы для взрослых и&nbsp;семей. Без тяжёлых рюкзаков и&nbsp;суеты – только тишина, природа и&nbsp;уютная компания.</p><img src="img/bag.png" alt=""></div></div>
+  <a class="btn go" href="#routes">Посмотреть маршруты</a>
+</div></div></div>
+
+<style>
+.find{background:#fff;border:var(--line);box-shadow:9px 9px 0 var(--plum);padding:22px 22px 0;position:relative}
+.hill{border:var(--line);background:url(img/filter.jpg) 50% 55%/cover;height:276px;padding-top:28px}
+.hill div{background:#fff;border:var(--line);width:min(570px,calc(100% - 32px));margin:auto;padding:18px 24px;text-align:center}
+.hill h2{margin:0 0 10px;font-size:26px}
+.pick{display:grid;grid-template-columns:1.35fr 1fr 1fr 1.1fr auto;align-items:center;width:min(880px,94%);margin:-22px auto -34px;position:relative;box-shadow:4px 4px 0 #000;padding:8px 10px 8px 0}
+.pick label{display:block;padding:4px 16px;border-right:1px solid #000;font-weight:700;font-size:15px}.pick label:nth-of-type(4){border:0}
+.pick select,.pick input{display:block;width:100%;border:0;background:none;font:inherit;font-weight:400;font-size:16px;height:30px;padding:0;color:inherit}
+.arr{width:52px;min-height:52px;padding:0}
+.arr::before,.mini::before{content:"";width:10px;height:10px;border:solid #fff;border-width:3px 3px 0 0;transform:rotate(45deg);margin-left:-4px}
+@media(max-width:820px){.find{padding:12px 12px 0;box-shadow:6px 6px 0 var(--plum)}.hill{height:auto;padding-bottom:60px}
+ .pick{grid-template-columns:1fr 1fr;padding:12px;margin-bottom:-60px;gap:10px 0}.pick label{border:0;padding:4px 8px;font-size:14px;letter-spacing:-.02em}.arr{grid-column:1/-1;width:100%}
+ .hill h2{font-size:22px}section.after{margin-top:130px}}
+</style>
+<section class="w"><div class="find"><div class="hill"><div><h2>Исследуйте уютные маршруты</h2><p>Лёгкие походы, комфортные стоянки и&nbsp;красивые виды – начните своё приключение уже сегодня.</p></div></div>
+  <form class="box pick" id="pick">
+    <label>Выберите маршрут<select id="p-c"><option value="">Любая страна</option><option>Россия</option><option>Сербия</option><option>Грузия</option><option>Казахстан</option><option>Черногория</option></select></label>
+    <label>Не раньше<input type="date" id="p-a"></label>
+    <label>Не позже<input type="date" id="p-b"></label>
+    <label>Путешественники<select id="p-n"><option>1 человек</option><option>2 человека</option><option>3 человека</option><option>4 человека</option><option>5–10 человек</option></select></label>
+    <button class="btn arr" aria-label="Найти маршруты"></button>
+  </form></div></section>
+
+<style>
+.two{display:grid;grid-template-columns:1fr 1fr;gap:32px}
+.who{padding:28px;display:flex;flex-direction:column;align-items:flex-start;gap:24px}.who .pic{aspect-ratio:1.46}.who .btn{margin-top:auto;align-self:flex-end}
+.why{display:grid;grid-template-columns:172px 1fr;gap:28px}.why>*{background:#fff;border:var(--line);padding:20px}
+.why span{border:var(--line);aspect-ratio:1;display:grid;place-items:center}.why span img{width:74%;max-height:74%;object-fit:contain}
+.why>div+div{padding:24px 28px}.why h3{margin-bottom:18px}
+@media(max-width:1000px){.why{grid-template-columns:120px 1fr;gap:0}.why>:first-child{border-right:0;padding:14px}.why>div+div{padding:18px 20px}}
+@media(max-width:820px){.two{grid-template-columns:1fr;gap:24px}.who{padding:16px;gap:18px}.why{grid-template-columns:96px 1fr}.why>:first-child{padding:10px}.why h3{margin-bottom:10px}}
+</style>
+<section class="w after" id="about"><h2>Кто мы?</h2><div class="two">
+  <article class="box who"><img class="pic" src="img/team1.jpg" alt="Команда путешественников на фоне гор"><h3>Мы – команда путешественников, которые верят, что походы могут быть простыми и&nbsp;комфортными.</h3><p>Мы объединены любовью к&nbsp;горам, тропам и&nbsp;живым историям у&nbsp;костра. Для нас важно, чтобы каждый поход был не&nbsp;испытанием, а&nbsp;удовольствием – с&nbsp;лёгким рюкзаком, вкусной едой и&nbsp;тёплой компанией. Мы делаем путешествия доступными, понятными и&nbsp;по-настоящему душевными.</p><a class="btn" href="#why">Подробнее</a></article>
+  <article class="box who"><img class="pic" src="img/team2.jpg" alt="Группа туристов у палаток на закате"><h3>Наша команда организует уютные походы для тех, кто хочет расслабиться, отдохнуть и&nbsp;почувствовать единение с&nbsp;природой.</h3><p>Мы позаботимся обо всём: поможем выбрать маршрут под ваши запросы, предоставим снаряжение и&nbsp;организуем ужин под звёздами. Вам останется только выбрать направление – и&nbsp;шагнуть в&nbsp;светлую полосу.</p><a class="btn" href="#contact">Подробнее</a></article>
+</div></section>
+
+<section class="w" id="why"><h2>Почему путешествовать с нами легко?</h2><div class="two">
+  <div class="why"><div><span><img src="img/car.png" alt=""></span></div><div><h3>Всё под контролем</h3><p>Вам не нужно ничего планировать: вы просто приезжаете в&nbsp;точку сбора, а&nbsp;дальше – только горы, воздух и&nbsp;полный релакс!</p></div></div>
+  <div class="why"><div><span><img src="img/pot.png" alt=""></span></div><div><h3>Комфорт даже в горах</h3><p>Наш полевой повар делает вкусные и&nbsp;сытные блюда, а&nbsp;проводники помогают поставить палатки и&nbsp;заботятся о&nbsp;том, чтобы вы чувствовали себя как дома – только под звёздами.</p></div></div>
+  <div class="why"><div><span><img src="img/path.png" alt=""></span></div><div><h3>Подходит даже новичкам</h3><p>Маршруты лёгкие, темп спокойный. Если вы никогда не&nbsp;ходили в&nbsp;походы – это идеальное начало. Главное желание – остальное мы сделаем сами.</p></div></div>
+  <div class="why"><div><span><img src="img/tents.png" alt=""></span></div><div><h3>Маленькие группы – большие впечатления</h3><p>До 10 человек в&nbsp;походе – уютная компания, где легко познакомиться и&nbsp;найти друзей. Каждый участник получает внимание и&nbsp;заботу проводников, а&nbsp;природа делает всё остальное.</p></div></div>
+</div></section>
+
+<style>
+.soon{display:grid;grid-template-columns:1.0fr 1.1fr 1.0fr 1.15fr;grid-template-rows:134px 48px 134px;gap:17px}
+.soon article{border:var(--line);background-size:cover;background-position:50% 50%;position:relative}
+.soon h3{position:absolute;left:15px;top:14px;background:#fff;border:var(--line);box-shadow:3px 3px 0 #000;font-size:16px;padding:5px 12px}
+.soon .btn{position:absolute;right:13px;bottom:13px;font-size:15px;padding:4px 18px;box-shadow:none;min-height:36px}
+.soon .btn:hover{transform:none;background:#d4372b}
+.s1,.s3{grid-row:1/4}.s2{grid-row:1/3;grid-column:2}.s4{grid-row:3;grid-column:2}.s3{grid-column:3}.s5{grid-row:1;grid-column:4}.s6{grid-row:2/4;grid-column:4}
+@media(max-width:1000px){.soon{grid-template:none;grid-template-columns:1fr 1fr;grid-auto-rows:230px}.soon article{grid-area:auto}}
+@media(max-width:560px){.soon{grid-template-columns:1fr;grid-auto-rows:200px}.soon .btn{min-height:44px}}
+</style>
+<section class="w" id="soon"><h2>Ближайшие походы</h2><div class="soon" id="soonL"></div></section>
+
+<style>
+.card{padding:9px;display:flex;flex-direction:column;position:relative}
+.card .pic{aspect-ratio:1.36}
+.card .in{padding:14px 6px 6px;display:grid;gap:8px;flex:1;align-content:start}
+.card h3{font-size:19px}.card small{font-size:15px}
+.card .pay{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:auto;padding:10px 0 2px 6px;font-weight:700;font-size:16px}
+.rate{position:absolute;left:17px;top:15px;background:var(--red);color:#fff;border:var(--line);box-shadow:3px 3px 0 #000;font-weight:700;font-size:15px;padding:0 9px}
+.like{position:absolute;right:8px;top:6px;width:44px;height:44px;border:0;background:none;padding:0;display:grid;place-items:center;cursor:pointer}
+.like svg{width:26px;height:26px;background:#fff;border:var(--line);box-shadow:2px 2px 0 #000;padding:3px;fill:#170d14}.like[aria-pressed=true] svg{fill:var(--red)}
+.mini{width:36px;min-height:36px;padding:0;flex:none;position:relative}.mini::after{content:"";position:absolute;inset:-6px}
+.love{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:20px}
+@media(max-width:1100px){.love{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -24px;padding:4px 24px 14px;scroll-padding:24px}.love .card{flex:0 0 250px;scroll-snap-align:start}}
+</style>
+<section class="w" id="loved"><h2>Любимые маршруты наших туристов</h2><div class="love" id="loveL" tabindex="0" aria-label="Любимые маршруты"></div></section>
+
+<style>
+.club{display:grid;grid-template-columns:auto 1fr auto;gap:36px;align-items:center;padding:20px 48px}.club img{width:46px}.club .btn{min-width:226px;font-size:19px}
+@media(max-width:820px){.club{grid-template-columns:auto 1fr;gap:16px;padding:20px}.club .btn{grid-column:1/-1}}
+</style>
+<section class="w"><div class="box club"><img src="img/bag.png" alt=""><div><h3>Привет!</h3><p>Хочешь получать эксклюзивные предложения и&nbsp;лучшие цены на незабываемые походы? Вступай в&nbsp;наш Клуб путешественников!</p></div><a class="btn" href="#contact">Подписаться</a></div></section>
+
+<style>
+.filt{display:grid;grid-template-columns:auto 1fr;gap:16px 24px;align-items:center}
+.filt>b{font-size:18px}.tags{display:flex;flex-wrap:wrap;gap:10px}
+.chip{min-height:44px;padding:4px 18px;border:var(--line);background:#fff;color:var(--ink);font:inherit;font-weight:700;font-size:16px;cursor:pointer}
+.chip:hover{background:#f3e3d0}.chip[aria-pressed=true]{background:var(--plum);color:#fff}
+.chip:disabled{color:#776c73;border-color:#b9aeb4;background:none;cursor:default}
+.sum{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;margin-top:24px;min-height:44px}
+.sum button{border:0;background:none;font:inherit;font-weight:700;color:var(--ink);text-decoration:underline;text-underline-offset:4px;padding:10px 0;cursor:pointer}
+@media(max-width:820px){.filt{grid-template-columns:1fr;gap:10px}.filt>b:nth-of-type(2){margin-top:10px}}
+.all{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px;margin-top:20px}
+.more{display:grid;place-items:center;margin-top:44px}.none{grid-column:1/-1;padding:28px}
+@media(max-width:1100px){.all{grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}}
+@media(max-width:820px){.all{grid-template-columns:1fr 1fr;gap:16px}}@media(max-width:560px){.all{grid-template-columns:1fr}}
+</style>
+<section class="w" id="routes"><h2>Все маршруты</h2>
+  <div class="filt"><b id="lk">Природа</b><div class="tags" id="kinds" role="group" aria-labelledby="lk"></div>
+  <b id="ll">Страна</b><div class="tags" id="lands" role="group" aria-labelledby="ll"></div></div>
+  <div class="sum"><span id="count" aria-live="polite"></span><button id="clear" hidden>Сбросить фильтры</button></div><div class="all" id="allL"></div>
+  <div class="more"><button class="btn" id="more">Загрузить ещё</button></div></section>
+
+<style>
+.ask{display:grid;grid-template-columns:1fr .86fr;gap:92px;align-items:start}
+.ask form{display:grid;gap:20px}.ask label{display:grid;gap:7px}
+.ask input,.ask textarea{font:inherit;color:inherit;background:#fff;border:var(--line);border-radius:0;padding:12px 16px;min-height:52px;width:100%}
+.ask textarea{min-height:120px;resize:vertical}::placeholder{color:#6d626a;opacity:1}
+.ask .btn{justify-self:start;font-size:20px;min-height:52px;box-shadow:5px 5px 0 #000}
+.fire{background:#fff;border:var(--line);padding:19px;margin-top:30px}.fire img{aspect-ratio:1;object-position:62% 50%}
+.soc{display:flex;gap:12px;margin-top:16px}.soc img{width:30px}
+.con{margin-top:32px;display:grid;gap:8px}
+footer.w{padding-top:72px;padding-bottom:40px;font-size:15px}
+@media(max-width:820px){.ask{grid-template-columns:1fr;gap:20px}.ask .btn{justify-self:stretch}.fire{padding:12px}}
+#say{min-height:24px;font-weight:700}
+dialog{border:var(--line);box-shadow:9px 9px 0 var(--plum);padding:20px;width:min(560px,calc(100vw - 32px));color:inherit;background:#fff}dialog::backdrop{background:rgba(51,17,41,.6)}
+dialog .pic{aspect-ratio:1.7}dialog h3{font-size:26px;margin:18px 0 8px}dialog p{margin-bottom:8px}dialog div{display:flex;flex-wrap:wrap;gap:12px;margin-top:18px}
+</style>
+<section class="w" id="contact"><h2>Связаться с нами</h2><div class="ask"><div>
+  <form id="form">
+    <label>Имя<input id="f-name" required autocomplete="name" placeholder="Введите ваше имя"></label>
+    <label>Email<input id="f-mail" type="email" required autocomplete="email" placeholder="Введите ваш email"></label>
+    <label>Телефон (по желанию)<input id="f-tel" type="tel" autocomplete="tel" placeholder="Введите ваш номер телефона"></label>
+    <label>Какой поход вас интересует?<input id="f-trip" placeholder="Укажите страну или направление"></label>
+    <label>Сообщение<textarea id="f-msg" placeholder="Расскажите немного о себе или задайте вопрос – мы поможем определиться с маршрутом"></textarea></label>
+    <button class="btn">Отправить заявку</button><p id="say" role="status"></p>
+  </form>
+  <div class="con"><span>Email: hello@light-stripe.example</span><span>Телефон: +7 (900) 123-45-67</span></div>
+  <div class="soc"><img src="img/ig.png" alt="Instagram"><img src="img/tg.png" alt="Telegram"><img src="img/x.png" alt="X"></div>
+  </div><div class="fire"><img class="pic" src="img/camp.jpg" alt="Компания у костра ночью" loading="lazy"></div></div></section>
+</main>
+<footer class="w">© 2025. Учебный проект Егора Береснева, курс Bang Bang Education. Компания, цены и контакты вымышлены.</footer>
+<dialog id="dlg" aria-labelledby="d-t"><img class="pic" id="d-i" alt=""><h3 id="d-t"></h3><p id="d-p"></p><p id="d-d"></p><div><button class="btn" id="d-go">Оставить заявку</button><button class="btn white" id="d-x">Закрыть</button></div></dialog>
+
+<dialog id="lg"><h3>Личного кабинета нет</h3><p>Это учебный проект, поэтому входить пока некуда. Зато маршруты, фильтры и форма работают.</p><div><button class="btn" id="lg-x">Понятно</button></div></dialog>
+
+<script>
+{
+const $=i=>document.getElementById(i)
+// картинка, название, место, страна, начало, конец, цена в день, оценка, природа
+const R=[
+['balkan','Утро на Балканах','Белград','Сербия','2027-09-15','2027-09-22',6000,'9.4','Горы,Озёра'],
+['kazbegi','Звёзды над Казбеги','Тбилиси','Грузия','2027-07-18','2027-07-25',5700,'9.7','Горы,Ночь под звёздами'],
+['winter','Тишина зимних гор','Алматы','Казахстан','2028-01-25','2028-02-01',7500,'8.9','Горы,Ночь под звёздами'],
+['altai2','Горы Алтая','Горно-Алтайск','Россия','2027-07-10','2027-07-17',6200,'9.2','Горы,Озёра'],
+['batumi','Виноградники Батуми','Батуми','Грузия','2027-09-15','2027-09-22',6000,'9.8','Долины,Горы'],
+['podg','Водопады в Подгорице','Подгорица','Черногория','2027-11-28','2027-12-07',6000,'9.2','Водопады'],
+['danube','Острова Дуная','Нови-Сад','Сербия','2027-07-14','2027-07-23',6000,'8.7','Озёра,Долины'],
+['ural','Уральское утро','Екатеринбург','Россия','2027-08-17','2027-08-26',6000,'9.5','Закаты,Озёра'],
+['serb','Сербские холмы','Белград','Сербия','2027-07-10','2027-07-17',4000,'9.6','Долины'],
+['altai','Алтайские горы','Горный Алтай','Россия','2027-07-14','2027-07-23',5300,'9.2','Горы'],
+['georgia','Красоты Грузии','Тбилиси','Грузия','2027-09-15','2027-09-22',4500,'9.4','Закаты,Озёра'],
+['baikal','Тропа к Байкалу','Иркутская обл.','Россия','2027-07-18','2027-07-25',5000,'9.8','Озёра,Горы'],
+['medeo','Путь на Медео','Алматы','Казахстан','2027-08-17','2027-08-26',7000,'9.3','Горы,Долины']
+].map(([i,t,c,l,a,b,p,r,k])=>({i,t,c,l,a,b,p,r,k:k.split(',')}))
+const S=[['sayan','Утро Саян','50% 60%'],['mijur','Высота Миджур','60% 40%'],['adoy','Закат над Адой','32% 60%'],['night','Ночь у костра','100% 88%;background-size:135%'],['terr','Путь к Терренкуру','50% 70%'],['taiga','Тишина Тайги','100% 78%;background-size:135%']]
+const d=s=>s.split('-').reverse().join('/'),liked=new Set()
+const heart='<svg viewBox="0 0 9 8" shape-rendering="crispEdges" aria-hidden="true"><path d="M1 0h2v1h1v1h1V1h1V0h2v1h1v3H8v1H7v1H6v1H5v1H4V7H3V6H2V5H1V4H0V1h1z"/></svg>'
+const card=x=>`<article class="box card"><img class="pic" src="img/${x.i}.jpg" alt="" loading="lazy"><span class="rate">${x.r}</span><button class="like" data-l="${x.i}" aria-pressed="${liked.has(x.i)}" aria-label="В избранное: ${x.t}">${heart}</button><div class="in"><h3>${x.t}</h3><small>${x.c}, ${x.l}</small><small>${d(x.a)} – ${d(x.b)}</small></div><div class="pay">От ${x.p} руб/день<button class="btn mini" data-o="${x.i}" aria-label="Подробнее: ${x.t}"></button></div></article>`
+$('soonL').innerHTML=S.map(([i,t,p],n)=>`<article class="s${n+1}" style="background-image:url(img/${i}.jpg);background-position:${p}"><h3>${t}</h3><a class="btn" href="#contact" data-t="${t}" aria-label="Подробнее: ${t}">Подробнее</a></article>`).join('')
+const love=['serb','altai','georgia','baikal','medeo'].map(i=>R.find(x=>x.i===i))
+let kind='',land='',from='',to='',full=false
+const ok=(x,k,l)=>(!k||x.k.includes(k))&&(!l||x.l===l)&&(!from||x.a>=from)&&(!to||x.b<=to)
+const tags=(id,list,cur,can)=>$(id).innerHTML=['',...list].map(t=>`<button class="chip" data-v="${t}" aria-pressed="${t===cur}" ${t&&t!==cur&&!can(t)?'disabled':''}>${t||'Все'}</button>`).join('')
+function draw(){
+ // чип гаснет, если вместе с остальными фильтрами по нему ничего не найдётся
+ tags('kinds',['Горы','Водопады','Закаты','Озёра','Долины','Ночь под звёздами'],kind,t=>R.some(x=>ok(x,t,land)))
+ tags('lands',['Россия','Сербия','Грузия','Казахстан','Черногория'],land,t=>R.some(x=>ok(x,kind,t)))
+ const on=kind||land||from||to,f=R.filter(x=>ok(x,kind,land)),v=on||full?f:f.slice(0,innerWidth<560?4:8)
+ $('allL').innerHTML=v.map(card).join('')||'<p class="box none">Под такие условия походов пока нет. Попробуйте другую страну или даты.</p>'
+ const dates=from||to?`, даты: ${from?'с '+d(from):''}${from&&to?' ':''}${to?'по '+d(to):''}`:''
+ $('count').textContent=`Показано маршрутов: ${v.length} из ${R.length}${dates}`
+ $('clear').hidden=!on;$('more').hidden=on||full;$('p-c').value=land
+}
+$('loveL').innerHTML=love.map(card).join('')
+const pick=(id,fn)=>$(id).addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(b){const v=b.dataset.v;fn(v);draw();$(id).querySelector(`[data-v="${v}"]`).focus({preventScroll:true})}})
+pick('kinds',v=>kind=v);pick('lands',v=>land=v)
+$('clear').addEventListener('click',()=>{kind=land=from=to='';$('pick').reset();draw();$('kinds').firstChild.focus({preventScroll:true})})
+$('more').addEventListener('click',()=>{full=true;draw()})
+$('pick').addEventListener('submit',e=>{e.preventDefault();land=$('p-c').value;from=$('p-a').value;to=$('p-b').value;kind='';draw();$('routes').scrollIntoView()})
+let cur
+document.addEventListener('click',e=>{
+ const l=e.target.closest('[data-l]'),o=e.target.closest('[data-o]'),t=e.target.closest('[data-t]')
+ if(l){const i=l.dataset.l,on=!liked.has(i);on?liked.add(i):liked.delete(i);document.querySelectorAll(`[data-l="${i}"]`).forEach(b=>b.setAttribute('aria-pressed',on))}
+ if(o){cur=R.find(x=>x.i===o.dataset.o);const n=Math.round((new Date(cur.b)-new Date(cur.a))/864e5)+1
+  $('d-i').src=`img/${cur.i}.jpg`;$('d-t').textContent=cur.t;$('d-p').textContent=`${cur.c}, ${cur.l}. ${cur.k.join(', ')}.`;$('d-d').textContent=`${d(cur.a)} – ${d(cur.b)}, дней: ${n}. От ${(cur.p*n).toLocaleString('ru')} руб за весь поход.`;$('dlg').showModal()}
+ if(t)$('f-trip').value=t.dataset.t
+})
+$('login').addEventListener('click',()=>$('lg').showModal());$('lg-x').addEventListener('click',()=>$('lg').close())
+$('d-x').addEventListener('click',()=>$('dlg').close())
+$('d-go').addEventListener('click',()=>{$('dlg').close();$('f-trip').value=cur.t;$('contact').scrollIntoView();$('f-name').focus({preventScroll:true})})
+$('form').addEventListener('submit',e=>{e.preventDefault();e.target.reset();$('say').textContent='Форма работает. Это учебный проект, поэтому заявка никуда не отправлена.'})
+$('menu').addEventListener('click',()=>$('menu').setAttribute('aria-expanded',$('nav').classList.toggle('on')))
+$('nav').addEventListener('click',()=>{$('nav').classList.remove('on');$('menu').setAttribute('aria-expanded',false)})
+draw()
+}
+</script>
+</body>
+</html>
