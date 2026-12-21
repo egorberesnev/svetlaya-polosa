@@ -61,8 +61,8 @@ section.w{margin-top:clamp(64px,8vw,112px)}
 @media(max-width:820px){.hero{padding:12px;box-shadow:6px 6px 0 var(--plum)}
  .scene{height:auto;padding:0;background:none;border:0;display:grid}
  .scene::before{content:"";height:58vw;max-height:380px;border:var(--line);background:url(img/hero.jpg) 60% 42%/cover}
- .hi{border:0;box-shadow:none;width:100%;padding:22px 8px 0}
- .hi .sub{font-size:20px;margin:14px 0}.go{position:static;margin:22px 6px 12px 0;font-size:20px;min-height:60px;box-shadow:5px 5px 0 #000}}
+ .hi{border:0;box-shadow:none;width:100%;padding:22px 0 0}
+ .hi .sub{font-size:20px;margin:14px 0}.go{position:static;margin:22px 5px 5px 0;font-size:20px;min-height:60px;box-shadow:5px 5px 0 #000}}
 </style>
 <div class="w"><div class="hero"><div class="scene">
   <div class="hi"><h1>Добро пожаловать в&nbsp;светлую полосу!</h1>
@@ -81,16 +81,25 @@ section.w{margin-top:clamp(64px,8vw,112px)}
 .pick select,.pick input{display:block;width:100%;border:0;background:none;font:inherit;font-weight:400;font-size:16px;height:30px;padding:0;color:inherit}
 .arr{width:52px;min-height:52px;padding:0}
 .arr::before,.mini::before{content:"";width:10px;height:10px;border:solid #fff;border-width:3px 3px 0 0;transform:rotate(45deg);margin-left:-4px}
+/* Safari на iPhone: убираем системный вид полей, иначе даты вылезают, а списки скругляются */
+.pick label{position:relative}
+.pick select,.pick input{-webkit-appearance:none;appearance:none;border-radius:0;min-width:0;max-width:100%;margin:0;text-align:left}
+.pick select{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 9 5' shape-rendering='crispEdges'%3E%3Cpath d='M0 0h2v1h1v1h1v1h1V2h1V1h1V0h2v1H8v1H7v1H6v1H5v1H4V4H3V3H2V2H1V1H0z' fill='%23170d14'/%3E%3C/svg%3E") no-repeat right 2px center/14px auto;padding-right:22px}
+.pick input::-webkit-date-and-time-value{text-align:left;margin:0}
+@supports(-webkit-touch-callout:none){.pick .empty input{color:transparent}
+ .pick .empty::after{content:"Любая дата";position:absolute;left:16px;bottom:4px;height:30px;line-height:30px;font-weight:400;font-size:16px;pointer-events:none}}
 .arr span{display:none}
 @media(max-width:820px){.find{padding:12px;box-shadow:6px 6px 0 var(--plum)}
  .hill{height:auto;padding:0;border:0;background:none}
  .hill::before{content:"";display:block;height:46vw;max-height:320px;border:var(--line);background:url(img/filter.jpg) 50% 50%/cover}
- .hill div{border:0;width:100%;padding:22px 8px 0;text-align:left}.hill h2{font-size:24px}
- .pick{grid-template-columns:1fr 1fr;gap:16px 12px;width:100%;margin:0;padding:20px 14px 12px 8px;border:0;box-shadow:none}
+ .hill div{border:0;width:100%;padding:22px 0 0;text-align:left}.hill h2{font-size:24px}
+ .pick{grid-template-columns:1fr 1fr;gap:16px 12px;width:100%;margin:0;padding:20px 0 5px;border:0;box-shadow:none}
  .pick label,.pick label:nth-of-type(4){border:0;padding:0;font-size:16px}
  .pick label:nth-of-type(1),.pick label:nth-of-type(4){grid-column:1/-1}
- .pick select,.pick input{border:var(--line);height:48px;margin-top:7px;padding:0 10px;background:#fff}
- .arr{grid-column:1/-1;width:100%;font-size:20px;min-height:56px;gap:14px;box-shadow:5px 5px 0 #000}.arr span{display:inline}.arr::before{order:2;margin:0}}
+ .pick select,.pick input{border:var(--line);height:48px;margin-top:7px;padding:0 10px;background-color:#fff}
+ .pick select{background-position:right 12px center;padding-right:34px}
+ .pick .empty::after{left:12px!important;bottom:0!important;height:48px!important;line-height:48px!important}
+ .arr{grid-column:1/-1;width:calc(100% - 5px);font-size:20px;min-height:56px;gap:14px;box-shadow:5px 5px 0 #000}.arr span{display:inline}.arr::before{order:2;margin:0}}
 </style>
 <section class="w"><div class="find"><div class="hill"><div><h2>Исследуйте уютные маршруты</h2><p>Лёгкие походы, комфортные стоянки и&nbsp;красивые виды&nbsp;– начните своё приключение уже сегодня.</p></div></div>
   <form class="box pick" id="pick">
@@ -246,6 +255,8 @@ const love=['serb','altai','georgia','baikal','medeo'].map(i=>R.find(x=>x.i===i)
 let kind='',land='',from='',to='',full=false
 const ok=(x,k,l)=>(!k||x.k.includes(k))&&(!l||x.l===l)&&(!from||x.a>=from)&&(!to||x.b<=to)
 const tags=(id,list,cur,can)=>$(id).innerHTML=['',...list].map(t=>`<button class="chip" data-v="${t}" aria-pressed="${t===cur}" ${t&&t!==cur&&!can(t)?'disabled':''}>${t||'Все'}</button>`).join('')
+const blank=()=>['p-a','p-b'].forEach(i=>$(i).parentNode.classList.toggle('empty',!$(i).value))
+for(const i of ['p-a','p-b'])for(const e of ['input','change'])$(i).addEventListener(e,blank)
 function draw(){
  // чип гаснет, если вместе с остальными фильтрами по нему ничего не найдётся
  tags('kinds',['Горы','Водопады','Закаты','Озёра','Долины','Ночь под звёздами'],kind,t=>R.some(x=>ok(x,t,land)))
@@ -254,7 +265,7 @@ function draw(){
  $('allL').innerHTML=v.map(card).join('')||'<p class="box none">Под такие условия походов пока нет. Попробуйте другую страну или даты.</p>'
  const dates=from||to?`, даты: ${from?'с '+d(from):''}${from&&to?' ':''}${to?'по '+d(to):''}`:''
  $('count').textContent=`Показано маршрутов: ${v.length} из ${R.length}${dates}`
- $('clear').hidden=!on;$('more').hidden=on||full;$('p-c').value=land
+ $('clear').hidden=!on;$('more').hidden=on||full;$('p-c').value=land;blank()
 }
 $('loveL').innerHTML=love.map(card).join('')
 const pick=(id,fn)=>$(id).addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(b){const v=b.dataset.v;fn(v);draw();$(id).querySelector(`[data-v="${v}"]`).focus({preventScroll:true})}})
